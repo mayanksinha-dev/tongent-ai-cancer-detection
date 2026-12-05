@@ -718,76 +718,96 @@ const MOCK_RESULTS = [
   }
 ];
 
+
 async function analyzeImage() {
-  if (!currentFile) return;
-  showLoading();
-  const steps = ['ls1','ls2','ls3','ls4','ls5'];
-  const pcts  = [15, 35, 55, 78, 95];
-  const subs  = ['Preprocessing image…','Extracting features…','Building heatmap…','Detecting conditions…','Gemini reasoning…'];
-  let si = 0;
-  const tick = setInterval(() => {
-    if (si > 0) { document.getElementById(steps[si-1]).classList.remove('active'); document.getElementById(steps[si-1]).classList.add('done') }
-    if (si < steps.length) {
-      document.getElementById(steps[si]).classList.add('active');
-      document.getElementById('lpFill').style.width = pcts[si] + '%';
-      document.getElementById('lpPct').textContent = pcts[si] + '%';
-      document.getElementById('loadingSub').textContent = subs[si];
-      si++;
+    if (!currentFile) {
+        showErr("Please select an image first.");
+        return;
     }
-  }, 1100);
-  // Save image to sessionStorage
-  const reader = new FileReader();
-  reader.onload = e => sessionStorage.setItem('tongueai_image', e.target.result);
-  reader.readAsDataURL(currentFile);
-  // Simulate processing delay
-  try {
 
-    const formData = new FormData();
+    showLoading();
+    hideErr();
 
-    formData.append(
-        "image",
-        currentFile
-    );
+    const btn = document.getElementById("btnAnalyze");
+    btn.disabled = true;
 
-    const response = await fetch(
-        "http://127.0.0.1:5000/predict",
-        {
-            method: "POST",
-            body: formData
+    const steps = ["ls1", "ls2", "ls3", "ls4", "ls5"];
+    const pcts = [15, 35, 55, 78, 95];
+    const subs = [
+        "Preprocessing image…",
+        "Extracting features…",
+        "Building heatmap…",
+        "Detecting conditions…",
+        "Generating results…"
+    ];
+
+    let si = 0;
+
+    const tick = setInterval(() => {
+        if (si > 0) {
+            document.getElementById(steps[si - 1]).classList.remove("active");
+            document.getElementById(steps[si - 1]).classList.add("done");
         }
-    );
 
-    const result = await response.json();
+        if (si < steps.length) {
+            document.getElementById(steps[si]).classList.add("active");
+            document.getElementById("lpFill").style.width = pcts[si] + "%";
+            document.getElementById("lpPct").textContent = pcts[si] + "%";
+            document.getElementById("loadingSub").textContent = subs[si];
+            si++;
+        }
+    }, 1100);
 
-    clearInterval(tick);
+    try {
+        const formData = new FormData();
+        formData.append("image", currentFile);
 
-    steps.forEach(s => {
-        document.getElementById(s).classList.remove('active');
-        document.getElementById(s).classList.add('done');
-    });
+        const response = await fetch(
+            "https://tongent-ai-cancer-detection-2.onrender.com/predict",
+            {
+                method: "POST",
+                body: formData
+            }
+        );
 
-    document.getElementById('lpFill').style.width = '100%';
-    document.getElementById('lpPct').textContent = '100%';
-    document.getElementById('loadingSub').textContent = 'Analysis complete!';
+        const result = await response.json();
 
-    sessionStorage.setItem(
-        'tongueai_result',
-        JSON.stringify(result)
-    );
+        if (!response.ok) {
+            throw new Error(
+                result.error || `Server returned ${response.status}`
+            );
+        }
 
-    setTimeout(() => {
-        window.location.href = 'results.html';
-    }, 600);
+        sessionStorage.setItem(
+            "tongueai_result",
+            JSON.stringify(result)
+        );
 
+        const reader = new FileReader();
+
+        reader.onload = () => {
+            sessionStorage.setItem("tongueai_image", reader.result);
+            clearInterval(tick);
+            window.location.href = "results.html";
+        };
+
+        reader.onerror = () => {
+            throw new Error("Unable to process the selected image.");
+        };
+
+        reader.readAsDataURL(currentFile);
+
+    } catch (error) {
+        console.error("Tongent AI prediction error:", error);
+
+        clearInterval(tick);
+        hideLoading();
+        btn.disabled = false;
+
+        showErr("Prediction failed: " + error.message);
+    }
 }
-catch(error){
 
-    console.error(error);
-
-    alert("Prediction Failed");
-
-}
-}
 
 function showPreview() {
   const ps = document.getElementById('previewSection');
