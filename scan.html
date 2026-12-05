@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TongueAI – Start Your Scan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #FAFAF8;
+  --white:    #FFFFFF;
+  --rose:     #C84B6E;
+  --rose-lt:  #FAE8ED;
+  --rose-dk:  #9B2F4D;
+  --rose-mid: #E8A0B4;
+  --blush:    #F5D0DC;
+  --text:     #18120F;
+  --text-2:   #5C4F4B;
+  --text-3:   #A0918D;
+  --dark:     #18120F;
+  --dark-2:   #2E2018;
+  --border:   rgba(24,18,15,.09);
+  --r-sm:  10px; --r-md: 18px; --r-lg: 26px; --r-xl: 34px; --r-pill: 999px;
+  --shadow:    0 4px 24px rgba(24,18,15,.08);
+  --shadow-lg: 0 16px 56px rgba(24,18,15,.12);
+  --ease:   cubic-bezier(.25,1,.5,1);
+  --spring: cubic-bezier(.34,1.56,.64,1);
+  --fh: 'Playfair Display', Georgia, serif;
+  --fb: 'DM Sans', sans-serif;
+}
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0 }
+html { scroll-behavior:smooth }
+body { font-family:var(--fb); background:var(--bg); color:var(--text); overflow-x:hidden; -webkit-font-smoothing:antialiased }
+::-webkit-scrollbar { width:4px } ::-webkit-scrollbar-track { background:var(--bg) } ::-webkit-scrollbar-thumb { background:#D9C8C0; border-radius:2px }
+a { text-decoration:none; color:inherit }
+
+/* ── NAV ── */
+.nav {
+  position:sticky;top:0;left:0;right:0;z-index:900;
+  background:#fff7fa;
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid transparent;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 5%;
+  height:68px;
+  transition:border-color .3s, box-shadow .3s;
+}
+.logo {
+  font-family:'DM Serif Display',Georgia,serif;
+  font-size:1.5rem;font-weight:bolder;color:var(--dark);
+  letter-spacing:-.015em;display:flex;align-items:center;gap:2px; 
+}
+.logo em {font-style:italic;color: #b03060}
+.nav-back {
+  display:inline-flex; align-items:center; gap:6px; font-size:.84rem; font-weight:600;
+  color:var(--text-2); border:1.5px solid var(--border); border-radius:var(--r-pill);
+  padding:9px 20px; transition:all .2s;
+}
+.nav-back:hover { background:var(--rose-lt); border-color:var(--rose-mid); color:var(--rose-dk) }
+
+/* ── HERO ── */
+.hero-section {
+  background:var(--rose); padding:108px 6% 64px; position:relative; overflow:hidden;
+  min-height:280px; display:flex; align-items:center;
+}
+.hero-orb { position:absolute; border-radius:50%; background:rgba(255,255,255,.07); pointer-events:none }
+.ho1 { width:520px; height:520px; top:-160px; right:-100px }
+.ho2 { width:320px; height:320px; bottom:-120px; left:8% }
+.hero-inner { position:relative; z-index:1; max-width:1100px; margin:0 auto; width:100% }
+
+.hero-eyebrow {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28);
+  border-radius:var(--r-pill); padding:7px 16px;
+  font-size:.72rem; font-weight:700; color:#fff; letter-spacing:.08em; text-transform:uppercase;
+  margin-bottom:20px; animation:heroIn .7s var(--ease) both;
+}
+.e-dot { width:5px; height:5px; border-radius:50%; background:rgba(255,255,255,.9); animation:blink 2.4s infinite }
+@keyframes blink { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(1.6)} }
+
+.hero-h {
+  font-family:var(--fh); font-size:clamp(2.6rem,5.5vw,4.6rem); line-height:1.0;
+  color:#fff; margin-bottom:14px; animation:heroIn .7s .1s var(--ease) both;
+}
+.hero-h em { font-style:italic; font-weight:400; opacity:.88 }
+.hero-h strong { font-style:normal; font-weight:900 }
+.hero-sub {
+  font-size:.97rem; color:rgba(255,255,255,.76); font-weight:400;
+  max-width:420px; line-height:1.7; animation:heroIn .7s .2s var(--ease) both;
+}
+@keyframes heroIn { from{opacity:0;transform:translateY(26px)} to{opacity:1;transform:none} }
+
+/* ── TIPS STRIP ── */
+.tips-section {
+  background:var(--blush); padding:20px 6%;
+  border-bottom:1px solid rgba(200,75,110,.18);
+}
+.tips-inner { max-width:1100px; margin:0 auto; display:flex; gap:8px; flex-wrap:wrap; align-items:center }
+.tips-label { font-size:.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.12em; color:var(--rose-dk); margin-right:6px }
+.tip {
+  display:flex; align-items:center; gap:6px;
+  background:rgba(255,255,255,.65); border:1px solid rgba(200,75,110,.22);
+  border-radius:var(--r-pill); padding:8px 16px;
+  font-size:.76rem; font-weight:600; color:var(--rose-dk);
+  backdrop-filter:blur(4px); transition:all .2s;
+}
+.tip:hover { background:var(--white); border-color:var(--rose); transform:translateY(-1px); box-shadow:0 4px 14px rgba(200,75,110,.18) }
+
+/* ── TABS ── */
+.tabs-wrap { display:flex; justify-content:center; margin-bottom:36px }
+.tabs {
+  display:flex; background:var(--white); border:1.5px solid var(--border);
+  border-radius:var(--r-pill); padding:5px; box-shadow:var(--shadow);
+}
+.tab-btn {
+  display:flex; align-items:center; gap:8px;
+  padding:12px 30px; border-radius:var(--r-pill);
+  border:none; background:transparent; cursor:pointer;
+  font-family:var(--fb); font-weight:600; font-size:.88rem;
+  color:var(--text-2); transition:all .25s var(--ease);
+}
+.tab-btn svg { width:15px; height:15px }
+.tab-btn.active { background:var(--dark); color:#fff; box-shadow:0 4px 18px rgba(24,18,15,.22) }
+
+/* ── PANEL ── */
+.panel { display:none }
+.panel.active { display:block; animation:panelIn .35s var(--ease) }
+@keyframes panelIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:none} }
+
+/* ── UPLOAD ZONE ── */
+.upload-zone {
+  border:2px dashed rgba(200,75,110,.22); border-radius:var(--r-xl);
+  background:var(--white); text-align:center;
+  cursor:pointer; transition:all .25s var(--ease); position:relative; overflow:hidden;
+  box-shadow:var(--shadow);
+  height:420px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+}
+.upload-zone::after {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 60% 50% at 50% 50%, rgba(200,75,110,.04) 0%, transparent 70%);
+  pointer-events:none;
+}
+.upload-zone:hover, .upload-zone.drag-over {
+  border-color:var(--rose); background:var(--rose-lt);
+  transform:translateY(-2px); box-shadow:var(--shadow-lg);
+}
+.upload-zone input[type=file] { position:absolute; inset:0; opacity:0; cursor:pointer; width:100%; height:100% }
+.uz-icon { font-size:56px; margin-bottom:18px; display:block; transition:transform .3s var(--spring) }
+.upload-zone:hover .uz-icon { transform:translateY(-4px) scale(1.06) }
+.uz-title { font-family:var(--fh); font-size:1.6rem; font-weight:700; letter-spacing:-.02em; margin-bottom:10px; color:var(--text) }
+.uz-title em { font-style:italic; font-weight:400; color:var(--rose) }
+.uz-sub { font-size:.87rem; color:var(--text-2); line-height:1.65 }
+.uz-fmts { display:flex; justify-content:center; gap:7px; margin-top:22px; flex-wrap:wrap }
+.fmt {
+  background:rgba(200,75,110,.09); border:1px solid rgba(200,75,110,.22);
+  border-radius:7px; padding:4px 12px; font-size:.71rem; font-weight:800;
+  color:var(--rose-dk); letter-spacing:.04em;
+}
+
+/* ── CAMERA ── */
+.cam-wrap {
+  border-radius:var(--r-xl); overflow:hidden; position:relative;
+  height:420px; background:#0E0A0C;
+  border:1.5px solid var(--border); box-shadow:var(--shadow-lg);
+}
+#cameraVideo { width:100%; height:100%; object-fit:cover; display:block }
+.cam-overlay { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none }
+.cam-guide {
+  width:220px; height:130px;
+  border:2.5px solid rgba(200,75,110,.85); border-radius:16px;
+  box-shadow:0 0 0 2000px rgba(0,0,0,.42),0 0 28px rgba(200,75,110,.3);
+  position:relative;
+}
+.cam-guide-lbl {
+  position:absolute; bottom:-28px; left:50%; transform:translateX(-50%);
+  font-family:var(--fb); font-size:.64rem; font-weight:700;
+  color:rgba(200,75,110,.95); white-space:nowrap; letter-spacing:.07em;
+}
+.cam-corner { position:absolute; width:14px; height:14px; border-color:rgba(200,75,110,.95); border-style:solid; border-width:0 }
+.cam-corner.tl { top:0; left:0; border-top-width:2.5px; border-left-width:2.5px }
+.cam-corner.tr { top:0; right:0; border-top-width:2.5px; border-right-width:2.5px }
+.cam-corner.bl { bottom:0; left:0; border-bottom-width:2.5px; border-left-width:2.5px }
+.cam-corner.br { bottom:0; right:0; border-bottom-width:2.5px; border-right-width:2.5px }
+.cam-hud { position:absolute; top:14px; left:14px; display:flex; flex-direction:column; gap:5px }
+.cam-hud-ln {
+  font-family:var(--fb); font-size:.63rem; font-weight:700;
+  color:rgba(200,75,110,.95); background:rgba(0,0,0,.58);
+  padding:3px 9px; border-radius:5px; letter-spacing:.05em;
+}
+.cam-ph { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; gap:16px; color:rgba(255,255,255,.3) }
+.cam-ph-icon { font-size:52px }
+.cam-ph-text { font-size:.9rem; font-weight:500 }
+.cam-controls { display:flex; justify-content:center; gap:12px; margin-top:18px; flex-wrap:wrap }
+.countdown {
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(0,0,0,.62); z-index:10; border-radius:var(--r-xl);
+}
+.countdown-num {
+  font-family:var(--fh); font-size:7rem; font-weight:900; color:#fff;
+  animation:cdPop .9s var(--spring);
+}
+@keyframes cdPop { 0%{transform:scale(.5);opacity:0} 60%{transform:scale(1.12)} 100%{transform:scale(1);opacity:1} }
+
+/* ── BUTTONS ── */
+.btn-dark {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--dark); color:#fff; font-family:var(--fb); font-weight:700; font-size:.9rem;
+  padding:14px 30px; border-radius:var(--r-pill); border:none; cursor:pointer;
+  transition:all .22s var(--ease); box-shadow:0 4px 20px rgba(24,18,15,.2);
+}
+.btn-dark:hover { background:var(--dark-2); transform:translateY(-2px); box-shadow:0 8px 28px rgba(24,18,15,.28) }
+.btn-dark:disabled { opacity:.4; cursor:not-allowed; transform:none }
+
+.btn-outline {
+  display:inline-flex; align-items:center; gap:8px;
+  background:transparent; color:var(--text); font-family:var(--fb); font-weight:600; font-size:.88rem;
+  padding:13px 26px; border-radius:var(--r-pill); border:1.5px solid var(--border);
+  cursor:pointer; transition:all .2s;
+}
+.btn-outline:hover { border-color:var(--rose-mid); color:var(--rose-dk); background:var(--rose-lt) }
+
+.btn-rose {
+  display:inline-flex; align-items:center; gap:8px;
+  background:var(--rose); color:#fff; font-family:var(--fb); font-weight:700; font-size:.9rem;
+  padding:14px 30px; border-radius:var(--r-pill); border:none; cursor:pointer;
+  transition:all .22s var(--ease); box-shadow:0 4px 20px rgba(200,75,110,.3);
+}
+.btn-rose:hover { background:var(--rose-dk); transform:translateY(-2px) }
+
+.btn-ghost-red {
+  display:inline-flex; align-items:center; gap:8px;
+  background:transparent; border:1.5px solid var(--border);
+  color:var(--text-2); font-family:var(--fb); font-weight:600; font-size:.88rem;
+  padding:12px 22px; border-radius:var(--r-pill); cursor:pointer; transition:all .2s;
+}
+.btn-ghost-red:hover { border-color:var(--rose); color:var(--rose) }
+
+/* ── ANALYZE BUTTON (hero-size) ── */
+.btn-analyze {
+  display:inline-flex; align-items:center; gap:10px;
+  background:var(--dark); color:#fff; font-family:var(--fb); font-weight:700; font-size:1rem;
+  padding:17px 40px; border-radius:var(--r-pill); border:none; cursor:pointer;
+  transition:all .22s var(--ease); box-shadow:0 6px 24px rgba(24,18,15,.22);
+  position:relative; overflow:hidden;
+}
+.btn-analyze::after {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(120deg, transparent 0%, rgba(255,255,255,.06) 50%, transparent 100%);
+  transform:translateX(-100%); transition:transform .45s var(--ease);
+}
+.btn-analyze:hover { transform:translateY(-2px); box-shadow:0 10px 32px rgba(24,18,15,.3) }
+.btn-analyze:hover::after { transform:translateX(100%) }
+
+/* ── PREVIEW ── */
+.preview-section { margin-top:28px; display:none }
+.preview-section.visible { display:block; animation:panelIn .4s var(--ease) }
+.preview-label {
+  font-size:.72rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:.12em; color:var(--text-3); margin-bottom:14px;
+}
+.preview-card { background:var(--white); border-radius:var(--r-xl); overflow:hidden; box-shadow:var(--shadow) }
+.preview-card-img { height:240px; background:#0E0A0C; position:relative; overflow:hidden }
+#previewImg { width:100%; height:100%; object-fit:cover; display:block }
+.preview-badge {
+  position:absolute; top:14px; left:14px;
+  font-family:var(--fb); font-size:.68rem; font-weight:800; color:#fff;
+  background:rgba(42,130,58,.9); border-radius:var(--r-pill);
+  padding:5px 14px; letter-spacing:.05em;
+}
+.preview-card-body { padding:26px 30px }
+
+.meta-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:0;
+  border:1px solid var(--border); border-radius:var(--r-md); overflow:hidden; margin-bottom:22px;
+}
+.meta-item {
+  padding:13px 18px; border-bottom:1px solid var(--border); border-right:1px solid var(--border);
+}
+.meta-item:nth-child(even) { border-right:none }
+.meta-item:nth-last-child(-n+2) { border-bottom:none }
+.meta-k { font-size:.67rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--text-3); margin-bottom:3px }
+.meta-v { font-size:.87rem; font-weight:600; color:var(--text) }
+.meta-v.ok { color:#2A7A38 }
+
+.preview-acts { display:flex; gap:12px; flex-wrap:wrap; align-items:center }
+
+/* ── STEP CARDS (index-style) ── */
+.how-strip {
+  background:var(--rose-lt); padding:32px 6%;
+  border-top:1px solid rgba(200,75,110,.12);
+  border-bottom:1px solid rgba(200,75,110,.12);
+}
+.how-inner { max-width:1100px; margin:0 auto }
+.how-label {
+  font-size:.7rem; font-weight:800; text-transform:uppercase;
+  letter-spacing:.12em; color:var(--rose-dk); margin-bottom:20px; text-align:center;
+}
+.how-cards { display:grid; grid-template-columns:repeat(3,1fr); gap:16px }
+.how-card {
+  background:rgba(255,255,255,.7); border-radius:var(--r-lg);
+  padding:24px; border:1px solid rgba(200,75,110,.14);
+  transition:all .2s; backdrop-filter:blur(4px);
+}
+.how-card:hover { background:#fff; transform:translateY(-2px); box-shadow:var(--shadow) }
+.how-num { font-family:var(--fh); font-size:2.4rem; font-weight:700; color:var(--rose); opacity:.55; margin-bottom:10px}
+.how-title { font-weight:700; font-size:.95rem; color:var(--text); margin-bottom:6px }
+.how-desc { font-size:.8rem; color:var(--text-2); line-height:1.65 }
+
+/* ── ERROR ── */
+.error-bar {
+  display:none; align-items:center; gap:10px;
+  background:#FFF0F4; border:1px solid rgba(200,75,110,.25); border-radius:var(--r-md);
+  padding:14px 18px; margin-top:16px; font-size:.86rem; color:var(--rose-dk);
+}
+.error-bar.visible { display:flex }
+
+/* ── LOADING OVERLAY ── */
+.loading-overlay {
+  display:none; position:fixed; inset:0; z-index:999;
+  background:rgba(250,250,248,.92); backdrop-filter:blur(20px);
+  align-items:center; justify-content:center;
+}
+.loading-overlay.active { display:flex }
+.loading-card {
+  background:var(--white); border-radius:var(--r-xl); padding:52px 56px;
+  text-align:center; max-width:400px; width:92%;
+  box-shadow:var(--shadow-lg); animation:popIn .35s var(--spring);
+}
+@keyframes popIn { from{transform:scale(.88);opacity:0} to{transform:scale(1);opacity:1} }
+
+.loading-ring { width:64px; height:64px; margin:0 auto 26px; position:relative }
+.loading-ring::before, .loading-ring::after {
+  content:''; position:absolute; inset:0; border-radius:50%; border:3.5px solid transparent;
+}
+.loading-ring::before {
+  border-top-color:var(--rose); border-right-color:var(--blush);
+  animation:spin .9s linear infinite;
+}
+.loading-ring::after {
+  inset:10px; border-top-color:rgba(200,75,110,.2);
+  animation:spin 1.4s linear infinite reverse;
+}
+@keyframes spin { to{transform:rotate(360deg)} }
+
+.loading-h { font-family:var(--fh); font-size:1.65rem; font-weight:700; letter-spacing:-.02em; margin-bottom:5px }
+.loading-h em { font-style:italic; color:var(--rose) }
+.loading-sub { font-size:.83rem; color:var(--text-2); margin-bottom:26px }
+
+.ls-list { list-style:none; text-align:left }
+.ls {
+  display:flex; align-items:center; gap:10px; font-size:.84rem; color:var(--text-3);
+  padding:8px 0; border-bottom:1px solid var(--border); transition:.35s;
+}
+.ls:last-child { border-bottom:none }
+.ls.done { color:#2A7A38 }
+.ls.active { color:var(--rose-dk); font-weight:700 }
+.ls-dot { width:8px; height:8px; border-radius:50%; background:rgba(24,18,15,.1); flex-shrink:0; transition:.35s }
+.ls.done .ls-dot { background:#2A7A38 }
+.ls.active .ls-dot { background:var(--rose); animation:blink .9s infinite }
+
+.lp-bar { height:5px; background:rgba(200,75,110,.12); border-radius:var(--r-pill); overflow:hidden; margin-top:20px }
+.lp-fill {
+  height:100%; background:linear-gradient(90deg, var(--rose) 0%, var(--rose-mid) 100%);
+  border-radius:var(--r-pill); transition:width .45s var(--ease);
+}
+.lp-pct { font-family:var(--fh); font-size:.78rem; font-weight:700; color:var(--text-3); text-align:right; margin-top:5px; font-style:italic }
+
+/* ── SCAN MAIN AREA ── */
+.scan-wrap { max-width:1100px; margin:0 auto; padding:0 6% }
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px) {
+  .how-cards { grid-template-columns:1fr }
+  .hero-section { padding:90px 5% 50px }
+  .scan-wrap { padding:0 5% }
+  .tab-btn { padding:11px 18px; font-size:.82rem }
+  .upload-zone, .cam-wrap { height:300px }
+  .meta-grid { grid-template-columns:1fr }
+  .meta-item:nth-child(even) { border-right:none }
+  .meta-item { border-right:none }
+  .loading-card { padding:40px 30px }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="index.html" class="logo">tongent<em>ai</em></a>
+  <a href="index.html" class="nav-back">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+    Home
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero-section">
+  <div class="hero-orb ho1"></div>
+  <div class="hero-orb ho2"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><span class="e-dot"></span>AI Screening Ready</div>
+    <h1 class="hero-h"><em>Scan your tongue.</em><br><strong>Know your health.</strong></h1>
+    <p class="hero-sub">Upload a clear photo or use your camera for an instant AI-powered health screening in under 5 seconds.</p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS STRIP -->
+<div class="how-strip">
+  <div class="how-inner">
+    <div class="how-label">How it works</div>
+    <div class="how-cards">
+      <div class="how-card">
+        <div class="how-num">01</div>
+        <div class="how-title">Capture or upload</div>
+        <div class="how-desc">Use your device camera for a live guided feed, or upload an existing photo. Clear daylight gives best results.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-num">02</div>
+        <div class="how-title">AI detects abnormalities</div>
+        <div class="how-desc">Our model scans for white patches, red lesions, texture irregularities, and discoloration patterns in real time.</div>
+      </div>
+      <div class="how-card">
+        <div class="how-num">03</div>
+        <div class="how-title">Get your personalized report</div>
+        <div class="how-desc">Receive a color-coded risk score (Low / Medium / High), detailed observations, and a downloadable PDF report.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TIPS STRIP -->
+<div class="tips-section">
+  <div class="tips-inner">
+    <span class="tips-label">Photo tips</span>
+    <div class="tip">💡 Stick tongue out fully</div>
+    <div class="tip">🌞 Use bright lighting</div>
+    <div class="tip">📏 Hold 15–25 cm away</div>
+    <div class="tip">🚫 No lipstick</div>
+    <div class="tip">😐 Relax tongue flat</div>
+  </div>
+</div>
+
+<!-- SCAN INTERFACE -->
+<div class="scan-wrap">
+
+  <!-- TABS -->
+  <div class="tabs-wrap" style="padding-top:48px">
+    <div class="tabs">
+      <button class="tab-btn active" id="tabUpload" onclick="switchTab('upload',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+          <polyline points="17,8 12,3 7,8"/><line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        Upload Image
+      </button>
+      <button class="tab-btn" id="tabCamera" onclick="switchTab('camera',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/>
+        </svg>
+        Live Camera
+      </button>
+    </div>
+  </div>
+
+  <!-- UPLOAD PANEL -->
+  <div id="panel-upload" class="panel active" style="padding-bottom:12px">
+    <div class="upload-zone" id="dropZone">
+      <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/bmp">
+      <span class="uz-icon">📤</span>
+      <div class="uz-title">Drop your <em>tongue photo</em> here</div>
+      <p class="uz-sub">or click to browse from your device</p>
+      <div class="uz-fmts">
+        <span class="fmt">JPG</span>
+        <span class="fmt">PNG</span>
+        <span class="fmt">WEBP</span>
+        <span class="fmt">BMP</span>
+        <span class="fmt">MAX 16MB</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMERA PANEL -->
+  <div id="panel-camera" class="panel" style="padding-bottom:12px">
+    <div class="cam-wrap" id="camWrap">
+      <video id="cameraVideo" autoplay playsinline muted></video>
+      <div id="camPh" class="cam-ph">
+        <span class="cam-ph-icon">📷</span>
+        <p class="cam-ph-text">Camera not started</p>
+      </div>
+      <div class="cam-overlay" id="camGuide" style="display:none">
+        <div class="cam-guide">
+          <div class="cam-guide-lbl">ALIGN TONGUE IN FRAME</div>
+          <div class="cam-corner tl"></div>
+          <div class="cam-corner tr"></div>
+          <div class="cam-corner bl"></div>
+          <div class="cam-corner br"></div>
+        </div>
+      </div>
+      <div class="cam-hud" id="camHud" style="display:none">
+        <div class="cam-hud-ln" id="hudRes">LIVE</div>
+      </div>
+      <div class="countdown" id="countdown" style="display:none">
+        <div class="countdown-num" id="cdNum">3</div>
+      </div>
+    </div>
+    <canvas id="captureCanvas" style="display:none"></canvas>
+    <div class="cam-controls">
+      <button class="btn-dark" id="btnStart">▶ Start Camera</button>
+      <button class="btn-outline" id="btnCapture" style="display:none">⚡ Capture Photo</button>
+      <button class="btn-outline" id="btnTimer" style="display:none">⏱ 3s Timer</button>
+      <button class="btn-ghost-red" id="btnStop" style="display:none">⏹ Stop</button>
+    </div>
+  </div>
+
+  <!-- ERROR -->
+  <div class="error-bar" id="errBar">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+    </svg>
+    <span id="errMsg">Error</span>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="preview-section" id="previewSection" style="padding-bottom:72px">
+    <div class="preview-label">Selected Image</div>
+    <div class="preview-card">
+      <div class="preview-card-img">
+        <img id="previewImg" src="" alt="Preview">
+        <div class="preview-badge">✓ READY TO ANALYZE</div>
+      </div>
+      <div class="preview-card-body">
+        <div class="meta-grid">
+          <div class="meta-item">
+            <div class="meta-k">File</div>
+            <div class="meta-v" id="metaFile">—</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-k">Size</div>
+            <div class="meta-v" id="metaSize">—</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-k">Dimensions</div>
+            <div class="meta-v" id="metaDims">—</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-k">Status</div>
+            <div class="meta-v ok">✓ Ready</div>
+          </div>
+        </div>
+        <div class="preview-acts">
+          <button class="btn-analyze" id="btnAnalyze" onclick="analyzeImage()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            Analyze Tongue
+          </button>
+          <button class="btn-outline" onclick="clearImage()">✕ Clear</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /scan-wrap -->
+
+<!-- LOADING OVERLAY -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-card">
+    <div class="loading-ring"></div>
+    <div class="loading-h">Analyzing your <em>tongue</em></div>
+    <div class="loading-sub" id="loadingSub">Preparing image…</div>
+    <ul class="ls-list">
+      <li class="ls" id="ls1"><span class="ls-dot"></span>Segmenting tongue region</li>
+      <li class="ls" id="ls2"><span class="ls-dot"></span>Extracting 28 features</li>
+      <li class="ls" id="ls3"><span class="ls-dot"></span>Generating Grad-CAM heatmap</li>
+      <li class="ls" id="ls4"><span class="ls-dot"></span>Running disease engine</li>
+      <li class="ls" id="ls5"><span class="ls-dot"></span>Gemini medical reasoning</li>
+    </ul>
+    <div class="lp-bar"><div class="lp-fill" id="lpFill" style="width:0%"></div></div>
+    <div class="lp-pct" id="lpPct">0%</div>
+  </div>
+</div>
+
+<script>
+let currentFile = null, camStream = null;
+
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + tab).classList.add('active');
+  if (tab !== 'camera') stopCam();
+}
+
+const fi = document.getElementById('fileInput');
+const dz = document.getElementById('dropZone');
+
+fi.addEventListener('change', e => { if (e.target.files[0]) handleFile(e.target.files[0]) });
+['dragover','dragenter'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('drag-over') }));
+['dragleave','dragend'].forEach(ev => dz.addEventListener(ev, () => dz.classList.remove('drag-over')));
+dz.addEventListener('drop', e => {
+  e.preventDefault(); dz.classList.remove('drag-over');
+  if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+});
+
+function handleFile(f) {
+  if (!['image/jpeg','image/png','image/webp','image/bmp'].includes(f.type)) { showErr('Invalid file type. Use JPG, PNG, or WEBP.'); return }
+  if (f.size > 16 * 1024 * 1024) { showErr('File too large. Max 16 MB.'); return }
+  hideErr(); currentFile = f;
+  const r = new FileReader();
+  r.onload = e => {
+    const img = document.getElementById('previewImg');
+    img.src = e.target.result;
+    img.onload = () => document.getElementById('metaDims').textContent = img.naturalWidth + '×' + img.naturalHeight + 'px';
+    document.getElementById('metaFile').textContent = f.name.length > 28 ? f.name.slice(0, 28) + '…' : f.name;
+    document.getElementById('metaSize').textContent = fmtB(f.size);
+    showPreview();
+  };
+  r.readAsDataURL(f);
+}
+
+document.getElementById('btnStart').addEventListener('click', startCam);
+document.getElementById('btnCapture').addEventListener('click', captureNow);
+document.getElementById('btnTimer').addEventListener('click', startCountdown);
+document.getElementById('btnStop').addEventListener('click', stopCam);
+
+async function startCam() {
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } } });
+    const v = document.getElementById('cameraVideo');
+    v.srcObject = camStream; await v.play();
+    document.getElementById('camPh').style.display = 'none';
+    document.getElementById('camGuide').style.display = 'flex';
+    document.getElementById('camHud').style.display = 'flex';
+    document.getElementById('btnStart').style.display = 'none';
+    document.getElementById('btnCapture').style.display = 'inline-flex';
+    document.getElementById('btnTimer').style.display = 'inline-flex';
+    document.getElementById('btnStop').style.display = 'inline-flex';
+    v.addEventListener('loadedmetadata', () => document.getElementById('hudRes').textContent = v.videoWidth + '×' + v.videoHeight);
+    hideErr();
+  } catch(e) { showErr('Camera access denied. Allow camera permissions and refresh.') }
+}
+
+function captureNow() {
+  const v = document.getElementById('cameraVideo'), c = document.getElementById('captureCanvas');
+  c.width = v.videoWidth || 1280; c.height = v.videoHeight || 720;
+  c.getContext('2d').drawImage(v, 0, 0);
+  c.toBlob(blob => {
+    currentFile = new File([blob], 'camera_capture.jpg', { type: 'image/jpeg' });
+    const url = URL.createObjectURL(blob), img = document.getElementById('previewImg');
+    img.src = url;
+    img.onload = () => document.getElementById('metaDims').textContent = img.naturalWidth + '×' + img.naturalHeight + 'px';
+    document.getElementById('metaFile').textContent = 'camera_capture.jpg';
+    document.getElementById('metaSize').textContent = fmtB(blob.size);
+    showPreview(); stopCam();
+  }, 'image/jpeg', .96);
+}
+
+function startCountdown() {
+  const ov = document.getElementById('countdown'), nm = document.getElementById('cdNum');
+  ov.style.display = 'flex'; let n = 3; nm.textContent = n;
+  const iv = setInterval(() => {
+    n--;
+    if (n <= 0) { clearInterval(iv); ov.style.display = 'none'; captureNow() }
+    else { nm.textContent = n; nm.style.animation = 'none'; void nm.offsetWidth; nm.style.animation = 'cdPop .9s cubic-bezier(.34,1.56,.64,1)' }
+  }, 1000);
+}
+
+function stopCam() {
+  if (camStream) { camStream.getTracks().forEach(t => t.stop()); camStream = null }
+  const v = document.getElementById('cameraVideo'); v.srcObject = null;
+  document.getElementById('camPh').style.display = 'flex';
+  document.getElementById('camGuide').style.display = 'none';
+  document.getElementById('camHud').style.display = 'none';
+  document.getElementById('btnStart').style.display = 'inline-flex';
+  document.getElementById('btnCapture').style.display = 'none';
+  document.getElementById('btnTimer').style.display = 'none';
+  document.getElementById('btnStop').style.display = 'none';
+}
+
+const MOCK_RESULTS = [
+  {
+    risk: 'Low', confidence: 91, condition: 'Healthy Tongue',
+    observations: [
+      'Tongue surface appears pink and moist with normal texture',
+      'No visible white patches, ulcers, or lesions detected',
+      'Papillae distribution appears uniform and symmetrical',
+      'Coating is thin and white — consistent with normal oral flora',
+      'No signs of geographic tongue or fissuring observed'
+    ],
+    areas: ['Central dorsal surface — normal', 'Lateral borders — clear', 'Tip region — healthy'],
+    recommendation: 'Your tongue appears healthy. Maintain good oral hygiene, stay hydrated, and schedule a routine dental check-up every 6 months.'
+  },
+  {
+    risk: 'Medium', confidence: 78, condition: 'Mild Oral Candidiasis',
+    observations: [
+      'Patchy white coating observed on dorsal surface, partially removable',
+      'Mild erythema (redness) detected beneath white deposits',
+      'Slight asymmetry in papillae distribution noted on right lateral border',
+      'No ulceration or bleeding detected at this stage',
+      'Possible early-stage fungal overgrowth pattern identified'
+    ],
+    areas: ['Posterior dorsum — white patches', 'Right lateral border — mild redness', 'Mid-tongue — irregular coating'],
+    recommendation: 'Possible early oral candidiasis detected. Consult a dentist or physician within 1–2 weeks. Avoid antibiotics without prescription and maintain strict oral hygiene.'
+  },
+  {
+    risk: 'High', confidence: 85, condition: 'Suspected Oral Leukoplakia',
+    observations: [
+      'Dense white plaque on left lateral border — non-removable with wiping',
+      'Irregular border pattern with induration suspected in anterior region',
+      'Focal red patches (erythroplakia) interspersed within white lesion',
+      'Surface texture irregular — speckled leukoplakia pattern possible',
+      'Lesion area approximately 12×8 mm based on image estimation'
+    ],
+    areas: ['Left lateral border — primary lesion', 'Anterior ventral — secondary patch', 'Tip region — early changes'],
+    recommendation: '⚠️ High-risk indicators detected. Please see an oral medicine specialist or oncologist within 48–72 hours. Do not delay — early biopsy and diagnosis are critical.'
+  }
+];
+
+async function analyzeImage() {
+  if (!currentFile) return;
+  showLoading();
+  const steps = ['ls1','ls2','ls3','ls4','ls5'];
+  const pcts  = [15, 35, 55, 78, 95];
+  const subs  = ['Preprocessing image…','Extracting features…','Building heatmap…','Detecting conditions…','Gemini reasoning…'];
+  let si = 0;
+  const tick = setInterval(() => {
+    if (si > 0) { document.getElementById(steps[si-1]).classList.remove('active'); document.getElementById(steps[si-1]).classList.add('done') }
+    if (si < steps.length) {
+      document.getElementById(steps[si]).classList.add('active');
+      document.getElementById('lpFill').style.width = pcts[si] + '%';
+      document.getElementById('lpPct').textContent = pcts[si] + '%';
+      document.getElementById('loadingSub').textContent = subs[si];
+      si++;
+    }
+  }, 1100);
+  // Save image to sessionStorage
+  const reader = new FileReader();
+  reader.onload = e => sessionStorage.setItem('tongueai_image', e.target.result);
+  reader.readAsDataURL(currentFile);
+  // Simulate processing delay
+  try {
+
+    const formData = new FormData();
+
+    formData.append(
+        "image",
+        currentFile
+    );
+
+    const response = await fetch(
+        "http://127.0.0.1:5000/predict",
+        {
+            method: "POST",
+            body: formData
+        }
+    );
+
+    const result = await response.json();
+
+    clearInterval(tick);
+
+    steps.forEach(s => {
+        document.getElementById(s).classList.remove('active');
+        document.getElementById(s).classList.add('done');
+    });
+
+    document.getElementById('lpFill').style.width = '100%';
+    document.getElementById('lpPct').textContent = '100%';
+    document.getElementById('loadingSub').textContent = 'Analysis complete!';
+
+    sessionStorage.setItem(
+        'tongueai_result',
+        JSON.stringify(result)
+    );
+
+    setTimeout(() => {
+        window.location.href = 'results.html';
+    }, 600);
+
+}
+catch(error){
+
+    console.error(error);
+
+    alert("Prediction Failed");
+
+}
+}
+
+function showPreview() {
+  const ps = document.getElementById('previewSection');
+  ps.classList.add('visible');
+  setTimeout(() => ps.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+}
+function clearImage() {
+  currentFile = null;
+  document.getElementById('previewSection').classList.remove('visible');
+  document.getElementById('fileInput').value = '';
+  hideErr();
+}
+function showLoading() { document.getElementById('loadingOverlay').classList.add('active') }
+function hideLoading() { document.getElementById('loadingOverlay').classList.remove('active') }
+function showErr(m) { document.getElementById('errMsg').textContent = m; document.getElementById('errBar').classList.add('visible') }
+function hideErr() { document.getElementById('errBar').classList.remove('visible') }
+function fmtB(b) {
+  if (b < 1024) return b + ' B';
+  if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+  return (b / 1048576).toFixed(1) + ' MB';
+}
+</script>
+</body>
+</html>

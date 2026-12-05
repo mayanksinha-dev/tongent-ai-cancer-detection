@@ -1,0 +1,2 @@
+0 cancer
+1 non cancer
