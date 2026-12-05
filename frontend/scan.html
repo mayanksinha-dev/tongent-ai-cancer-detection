@@ -719,7 +719,7 @@ const MOCK_RESULTS = [
 ];
 
 // Set this to your deployed Render backend URL.
-const API_BASE_URL = "https://tongent-ai-cancer-detection-2.onrender.com";
+const API_BASE_URL = window.location.origin;
 
 async function analyzeImage() {
   if (!currentFile) return;

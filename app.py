@@ -9,7 +9,7 @@ os.environ.setdefault("TF_NUM_INTRAOP_THREADS", "1")
 os.environ.setdefault("TF_NUM_INTEROP_THREADS", "1")
 
 import numpy as np
-from flask import Flask, jsonify, request
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 from PIL import Image, ImageOps, UnidentifiedImageError
 
@@ -59,7 +59,12 @@ def get_model():
 
 @app.get("/")
 def home():
-    return jsonify({"service": "Tongent AI Backend", "status": "online"})
+    return send_from_directory(BASE_DIR / "frontend", "index.html")
+
+
+@app.get("/<path:filename>")
+def frontend_files(filename):
+    return send_from_directory(BASE_DIR / "frontend", filename)
 
 @app.get("/health")
 def health():
